@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { verifyIdToken } from "@/lib/firebase/admin";
+import { verifyIdTokenEdge } from "@/lib/auth/edge-verify";
 
 // Routes that require a valid Firebase session
 const PROTECTED_ROUTES = ["/dashboard", "/dashboard/:path*"];
@@ -38,7 +38,7 @@ export async function middleware(req: NextRequest) {
     }
 
     try {
-      const decoded = await verifyIdToken(token);
+      const decoded = await verifyIdTokenEdge(token);
       const role = decoded["role"] as string | undefined;
       if (role !== "admin") {
         return NextResponse.json({ error: "Forbidden" }, { status: 403 });
@@ -59,7 +59,7 @@ export async function middleware(req: NextRequest) {
     }
 
     try {
-      const decoded = await verifyIdToken(token);
+      const decoded = await verifyIdTokenEdge(token);
       const role = decoded["role"] as string | undefined;
       if (!["vendor", "admin"].includes(role ?? "")) {
         return NextResponse.json({ error: "Forbidden" }, { status: 403 });
@@ -80,7 +80,7 @@ export async function middleware(req: NextRequest) {
     }
 
     try {
-      await verifyIdToken(token);
+      await verifyIdTokenEdge(token);
     } catch {
       return NextResponse.redirect(new URL("/login?reason=expired", req.url));
     }

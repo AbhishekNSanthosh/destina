@@ -57,7 +57,7 @@ export function PlaceSearch() {
   const hasFilters = query || state || category;
 
   return (
-    <div className="bg-white rounded-2xl shadow-md border border-gray-100 p-4">
+    <div className="bg-white rounded-lg border border-gray-200 p-4">
       <div className="flex gap-2">
         <div className="flex-1">
           <Input

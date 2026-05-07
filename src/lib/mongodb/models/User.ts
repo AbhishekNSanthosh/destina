@@ -1,4 +1,4 @@
-import { Schema, model, models, type Document } from "mongoose";
+import { Schema, model, models, type Document, type Model } from "mongoose";
 import type { UserRole, AuthProvider } from "@/types";
 
 export interface IUserDoc extends Document {
@@ -56,11 +56,12 @@ const UserSchema = new Schema<IUserDoc>(
 // Sanitise output — never return login history or internal flags to clients
 UserSchema.set("toJSON", {
   transform(_doc, ret) {
-    delete ret.loginHistory;
-    delete ret.isDisabled;
-    delete ret.__v;
+    const r = ret as unknown as Record<string, unknown>;
+    delete r.loginHistory;
+    delete r.isDisabled;
+    delete r.__v;
     return ret;
   },
 });
 
-export const User = models.User ?? model<IUserDoc>("User", UserSchema);
+export const User: Model<IUserDoc> = models.User ?? model<IUserDoc>("User", UserSchema);

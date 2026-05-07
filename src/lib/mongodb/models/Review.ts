@@ -1,4 +1,4 @@
-import { Schema, model, models, type Document } from "mongoose";
+import mongoose, { Schema, model, models, type Document } from "mongoose";
 
 export interface IReviewDoc extends Document {
   userId: string;
@@ -10,7 +10,14 @@ export interface IReviewDoc extends Document {
   body: string;
   images: string[];
   helpful: number;
+  helpfulVoters: string[];
   isVerified: boolean;
+  isModerated: boolean;
+  isFlagged: boolean;
+  flagCount: number;
+  flaggedBy: string[];
+  moderationStatus: "pending" | "approved" | "rejected";
+  moderationNote?: string;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -26,14 +33,26 @@ const ReviewSchema = new Schema<IReviewDoc>(
     body: { type: String, required: true, maxlength: 3000 },
     images: [{ type: String }],
     helpful: { type: Number, default: 0, min: 0 },
+    helpfulVoters: [{ type: String }],
     isVerified: { type: Boolean, default: false },
+    isModerated: { type: Boolean, default: false },
+    isFlagged: { type: Boolean, default: false, index: true },
+    flagCount: { type: Number, default: 0, min: 0 },
+    flaggedBy: [{ type: String }],
+    moderationStatus: {
+      type: String,
+      enum: ["pending", "approved", "rejected"],
+      default: "approved",
+      index: true,
+    },
+    moderationNote: { type: String, maxlength: 500 },
   },
   { timestamps: true, versionKey: false }
 );
 
-ReviewSchema.index({ placeId: 1, createdAt: -1 });
-// one review per user per place
+ReviewSchema.index({ placeId: 1, moderationStatus: 1, createdAt: -1 });
 ReviewSchema.index({ userId: 1, placeId: 1 }, { unique: true });
+ReviewSchema.index({ isFlagged: 1, moderationStatus: 1 });
 
-export const Review =
-  models.Review ?? model<IReviewDoc>("Review", ReviewSchema);
+export const Review: mongoose.Model<IReviewDoc> =
+  (models.Review as mongoose.Model<IReviewDoc>) ?? model<IReviewDoc>("Review", ReviewSchema);

@@ -14,6 +14,7 @@ const statusVariant: Record<BookingStatus, "primary" | "success" | "danger" | "n
   confirmed: "success",
   cancelled: "danger",
   completed: "neutral",
+  expired: "neutral",
 };
 
 export default function BookingsPage() {

@@ -12,6 +12,16 @@ export async function GET(req: NextRequest) {
     await connectDB();
 
     const sp = Object.fromEntries(req.nextUrl.searchParams.entries());
+
+    // Slug-based single-place lookup (used by place details page)
+    if (sp.slug) {
+      const place = await Place.findOne({ slug: sp.slug, isActive: true }).lean();
+      if (!place) return err("Place not found", 404);
+      // Increment view count asynchronously
+      Place.updateOne({ _id: place._id }, { $inc: { viewCount: 1 } }).catch(() => null);
+      return ok({ items: [place], total: 1, page: 1, limit: 1, totalPages: 1 });
+    }
+
     const params = PlaceSearchSchema.parse(sp);
 
     const filter: Record<string, unknown> = { isActive: true };
@@ -23,10 +33,11 @@ export async function GET(req: NextRequest) {
     if (params.district) filter.district = params.district;
     if (params.category) filter.category = params.category;
 
-    const sortMap: Record<string, Record<string, number>> = {
+    const sortMap: Record<string, Record<string, 1 | -1>> = {
       rating: { rating: -1 },
       newest: { createdAt: -1 },
       name: { name: 1 },
+      popular: { viewCount: -1, rating: -1 },
     };
     const sort = sortMap[params.sortBy] ?? { rating: -1 };
 

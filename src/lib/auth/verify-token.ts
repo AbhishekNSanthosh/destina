@@ -4,16 +4,8 @@ import { connectDB } from "@/lib/mongodb/client";
 import { User } from "@/lib/mongodb/models/User";
 import type { IUserDoc } from "@/lib/mongodb/models/User";
 import type { UserRole } from "@/types";
-
-export class AuthError extends Error {
-  constructor(
-    message: string,
-    public readonly statusCode: number = 401
-  ) {
-    super(message);
-    this.name = "AuthError";
-  }
-}
+import { AuthError } from "@/lib/auth/errors";
+export { AuthError } from "@/lib/auth/errors";
 
 function extractBearerToken(req: NextRequest): string | null {
   const authHeader = req.headers.get("authorization");

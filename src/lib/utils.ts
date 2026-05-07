@@ -2,7 +2,7 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import type { ApiResponse } from "@/types";
 import { NextResponse } from "next/server";
-import { AuthError } from "@/lib/auth/verify-token";
+import { AuthError } from "@/lib/auth/errors";
 import { ZodError } from "zod";
 
 export function cn(...inputs: ClassValue[]) {

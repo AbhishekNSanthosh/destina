@@ -32,14 +32,15 @@ async function fetchPlaces(params: PlaceSearchParams): Promise<PaginatedResponse
 }
 
 async function PlaceGrid({ sp }: { sp: Record<string, string | string[] | undefined> }) {
-  const places = await fetchPlaces({
-    query: typeof sp.query === "string" ? sp.query : undefined,
-    state: typeof sp.state === "string" ? sp.state : undefined,
-    district: typeof sp.district === "string" ? sp.district : undefined,
-    category: typeof sp.category === "string" ? (sp.category as PlaceSearchParams["category"]) : undefined,
+  const fetchParams: PlaceSearchParams = {
     page: sp.page ? Number(sp.page) : 1,
-    sortBy: typeof sp.sortBy === "string" ? (sp.sortBy as PlaceSearchParams["sortBy"]) : "rating",
-  });
+    sortBy: typeof sp.sortBy === "string" ? (sp.sortBy as NonNullable<PlaceSearchParams["sortBy"]>) : "rating",
+  };
+  if (typeof sp.query === "string") fetchParams.query = sp.query;
+  if (typeof sp.state === "string") fetchParams.state = sp.state;
+  if (typeof sp.district === "string") fetchParams.district = sp.district;
+  if (typeof sp.category === "string") fetchParams.category = sp.category as NonNullable<PlaceSearchParams["category"]>;
+  const places = await fetchPlaces(fetchParams);
 
   if (places.items.length === 0) {
     return (
@@ -69,7 +70,7 @@ export default async function PlacesPage({ searchParams }: PageProps) {
   const sp = await searchParams;
 
   return (
-    <div className="container-main py-12">
+    <div className="w-full px-[5vw] py-12">
       <div className="mb-8">
         <h1 className="section-title mb-2">Explore India</h1>
         <p className="section-subtitle">

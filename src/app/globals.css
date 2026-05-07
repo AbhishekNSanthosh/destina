@@ -2,8 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-
 @layer base {
   :root {
     --background: 0 0% 100%;
@@ -57,7 +55,7 @@
   }
 
   .card {
-    @apply bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden;
+    @apply bg-white rounded-2xl border border-gray-100 overflow-hidden;
   }
 
   .badge {
@@ -109,4 +107,29 @@
   .glass {
     @apply bg-white/80 backdrop-blur-md border border-white/20;
   }
+
+  .marquee-left {
+    animation: marqueeLeft 40s linear infinite;
+    width: max-content;
+  }
+
+  .marquee-right {
+    animation: marqueeRight 40s linear infinite;
+    width: max-content;
+  }
+
+  .marquee-left:hover,
+  .marquee-right:hover {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes marqueeLeft {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes marqueeRight {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
 }

@@ -1,26 +1,17 @@
 import type { Metadata, Viewport } from "next";
+import { Outfit } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { Toaster } from "react-hot-toast";
+import { buildBaseMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: {
-    default: "Destina — Discover India's Hidden Gems",
-    template: "%s | Destina",
-  },
-  description:
-    "Find, explore and book tours to the most beautiful places across India. Hotels, restaurants, trip planner and more.",
-  keywords: ["travel", "tourism", "India", "places", "booking", "hotels"],
-  authors: [{ name: "Destina" }],
-  robots: { index: true, follow: true },
-  openGraph: {
-    type: "website",
-    locale: "en_IN",
-    siteName: "Destina",
-    title: "Destina — Discover India's Hidden Gems",
-    description: "Find, explore and book tours across India.",
-  },
-};
+const outfit = Outfit({
+  subsets: ["latin"],
+  variable: "--font-outfit",
+  display: "swap",
+});
+
+export const metadata: Metadata = buildBaseMetadata();
 
 export const viewport: Viewport = {
   themeColor: "#2563eb",
@@ -34,7 +25,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={outfit.variable}>
       <body>
         <AuthProvider>
           {children}

@@ -1,4 +1,4 @@
-import { Schema, model, models, type Document } from "mongoose";
+import mongoose, { Schema, model, models, type Document } from "mongoose";
 import type { BookingStatus, PaymentStatus } from "@/types";
 
 export interface IBookingDoc extends Document {
@@ -13,6 +13,10 @@ export interface IBookingDoc extends Document {
   paymentStatus: PaymentStatus;
   paymentId?: string;
   razorpayOrderId?: string;
+  cancellationReason?: string;
+  cancelledAt?: Date;
+  refundAmount?: number;
+  vendorId?: string;
   specialRequests?: string;
   createdAt: Date;
   updatedAt: Date;
@@ -29,23 +33,28 @@ const BookingSchema = new Schema<IBookingDoc>(
     totalAmount: { type: Number, required: true, min: 0 },
     status: {
       type: String,
-      enum: ["pending", "confirmed", "cancelled", "completed"] as BookingStatus[],
+      enum: ["pending", "confirmed", "cancelled", "completed", "expired"] as BookingStatus[],
       default: "pending",
       index: true,
     },
     paymentStatus: {
       type: String,
-      enum: ["pending", "paid", "refunded", "failed"] as PaymentStatus[],
+      enum: ["pending", "paid", "refunded", "failed", "partial_refund"] as PaymentStatus[],
       default: "pending",
     },
     paymentId: { type: String },
     razorpayOrderId: { type: String },
+    cancellationReason: { type: String, maxlength: 500 },
+    cancelledAt: { type: Date },
+    refundAmount: { type: Number, min: 0 },
+    vendorId: { type: String, index: true, sparse: true },
     specialRequests: { type: String, maxlength: 1000 },
   },
   { timestamps: true, versionKey: false }
 );
 
 BookingSchema.index({ userId: 1, createdAt: -1 });
+BookingSchema.index({ vendorId: 1, createdAt: -1 });
 
-export const Booking =
-  models.Booking ?? model<IBookingDoc>("Booking", BookingSchema);
+export const Booking: mongoose.Model<IBookingDoc> =
+  (models.Booking as mongoose.Model<IBookingDoc>) ?? model<IBookingDoc>("Booking", BookingSchema);

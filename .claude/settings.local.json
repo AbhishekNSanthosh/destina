@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p \"c:/Users/ABHISHEK/Documents/Projects/destina/src/app/api/hotels/[id]\")",
+      "Bash(mkdir -p \"c:/Users/ABHISHEK/Documents/Projects/destina/src/app/api/restaurants/[id]\")",
+      "Bash(node -e \"console.log\\(require\\('crypto'\\).randomBytes\\(48\\).toString\\('base64'\\)\\)\")"
+    ],
+    "additionalDirectories": [
+      "c:\\Users\\ABHISHEK\\Documents\\Projects\\destina\\src\\app\\(main)\\places\\[id]"
+    ]
+  }
+}

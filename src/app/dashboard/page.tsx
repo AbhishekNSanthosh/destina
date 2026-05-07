@@ -39,21 +39,21 @@ export default function DashboardPage() {
     !user.isAnonymous && user.providerData[0]?.providerId === "password" && !user.emailVerified;
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="container-main py-10">
+    <div className="min-h-screen bg-white">
+      <div className="w-full px-[5vw] py-10">
         {/* Welcome header */}
-        <div className="card p-6 mb-8 flex items-center gap-5">
+        <div className="border border-gray-200 rounded-lg p-6 mb-8 flex items-center gap-5">
           {user.photoURL ? (
             <Image
               src={user.photoURL}
               alt={user.displayName ?? "User"}
-              width={64}
-              height={64}
-              className="rounded-full border-4 border-primary-100"
+              width={56}
+              height={56}
+              className="rounded-full border border-gray-200"
             />
           ) : (
-            <div className="h-16 w-16 rounded-full bg-primary-100 flex items-center justify-center">
-              <User className="h-8 w-8 text-primary-600" />
+            <div className="h-14 w-14 rounded-full bg-primary-50 border border-primary-100 flex items-center justify-center">
+              <User className="h-7 w-7 text-primary-600" />
             </div>
           )}
           <div className="flex-1">
@@ -67,7 +67,7 @@ export default function DashboardPage() {
           {user.isAnonymous && (
             <Link
               href="/register"
-              className="btn-primary text-sm px-5 py-2.5 rounded-xl inline-flex items-center gap-2"
+              className="btn-primary text-sm px-5 py-2.5 rounded-md inline-flex items-center gap-2"
             >
               Upgrade Account
               <ArrowRight className="h-4 w-4" />
@@ -77,7 +77,7 @@ export default function DashboardPage() {
 
         {/* Email verification warning */}
         {isEmailUnverified && (
-          <div className="mb-6 p-4 bg-amber-50 border border-amber-200 rounded-2xl flex items-center gap-3">
+          <div className="mb-6 p-4 bg-amber-50 border border-amber-200 rounded-md flex items-center gap-3">
             <ShieldAlert className="h-5 w-5 text-amber-500 shrink-0" />
             <p className="text-sm text-amber-800">
               Please verify your email address to unlock all features. Check
@@ -87,18 +87,18 @@ export default function DashboardPage() {
         )}
 
         {/* Quick nav */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-10">
           {NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="card p-5 flex items-center gap-4 hover:shadow-md transition-shadow group"
+              className="border border-gray-200 rounded-lg p-5 flex items-center gap-4 hover:border-primary-300 hover:bg-primary-50/40 transition-colors group"
             >
-              <div className="h-12 w-12 rounded-2xl bg-primary-50 group-hover:bg-primary-100 flex items-center justify-center transition">
-                <item.icon className="h-6 w-6 text-primary-600" />
+              <div className="h-10 w-10 rounded-md bg-primary-50 group-hover:bg-primary-100 flex items-center justify-center transition-colors">
+                <item.icon className="h-5 w-5 text-primary-600" />
               </div>
               <div>
-                <p className="font-semibold text-gray-900 group-hover:text-primary-600 transition">
+                <p className="font-semibold text-gray-900 group-hover:text-primary-600 transition-colors text-sm">
                   {item.label}
                 </p>
                 <p className="text-xs text-gray-400">Manage →</p>
@@ -108,32 +108,32 @@ export default function DashboardPage() {
         </div>
 
         {/* Account summary */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="card p-6">
-            <h2 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
-              <LayoutDashboard className="h-5 w-5 text-primary-500" />
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div className="border border-gray-200 rounded-lg p-6">
+            <h2 className="font-semibold text-gray-900 mb-4 flex items-center gap-2 text-sm">
+              <LayoutDashboard className="h-4 w-4 text-primary-500" />
               Account Details
             </h2>
-            <div className="space-y-3 text-sm">
-              <div className="flex items-center justify-between py-2 border-b border-gray-100">
+            <div className="space-y-0 text-sm">
+              <div className="flex items-center justify-between py-2.5 border-b border-gray-100">
                 <span className="text-gray-500">Name</span>
                 <span className="font-medium text-gray-900">
                   {user.displayName ?? "—"}
                 </span>
               </div>
-              <div className="flex items-center justify-between py-2 border-b border-gray-100">
+              <div className="flex items-center justify-between py-2.5 border-b border-gray-100">
                 <span className="text-gray-500">Email</span>
                 <span className="font-medium text-gray-900">
                   {user.email ?? "—"}
                 </span>
               </div>
-              <div className="flex items-center justify-between py-2 border-b border-gray-100">
+              <div className="flex items-center justify-between py-2.5 border-b border-gray-100">
                 <span className="text-gray-500">Sign-in method</span>
                 <Badge variant="primary">
                   {user.providerData[0]?.providerId ?? "anonymous"}
                 </Badge>
               </div>
-              <div className="flex items-center justify-between py-2">
+              <div className="flex items-center justify-between py-2.5">
                 <span className="text-gray-500">Email verified</span>
                 <Badge variant={user.emailVerified ? "success" : "warning"}>
                   {user.emailVerified ? "Verified" : "Pending"}
@@ -142,13 +142,13 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          <div className="card p-6">
-            <h2 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
-              <Star className="h-5 w-5 text-amber-400" />
+          <div className="border border-gray-200 rounded-lg p-6">
+            <h2 className="font-semibold text-gray-900 mb-4 flex items-center gap-2 text-sm">
+              <Star className="h-4 w-4 text-amber-400" />
               Recent Activity
             </h2>
             <div className="text-center py-10 text-gray-400">
-              <MapPin className="h-10 w-10 mx-auto mb-2 text-gray-200" />
+              <MapPin className="h-9 w-9 mx-auto mb-2 text-gray-200" />
               <p className="text-sm">No recent activity yet.</p>
               <Link
                 href="/places"

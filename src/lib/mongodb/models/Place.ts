@@ -1,4 +1,4 @@
-import { Schema, model, models, type Document } from "mongoose";
+import mongoose, { Schema, model, models, type Document } from "mongoose";
 import type { PlaceCategory, PlaceImage, OpeningHours } from "@/types";
 
 export interface IPlaceDoc extends Document {
@@ -10,6 +10,7 @@ export interface IPlaceDoc extends Document {
   district: string;
   city: string;
   coordinates: { lat: number; lng: number };
+  location: { type: "Point"; coordinates: [number, number] };
   category: PlaceCategory;
   tags: string[];
   images: PlaceImage[];
@@ -21,6 +22,10 @@ export interface IPlaceDoc extends Document {
   bestTimeToVisit: string;
   nearbyAttractions: string[];
   amenities: string[];
+  activities: string[];
+  travelTips: string[];
+  isFeatured: boolean;
+  viewCount: number;
   isActive: boolean;
   createdBy: string;
   createdAt: Date;
@@ -40,6 +45,10 @@ const PlaceSchema = new Schema<IPlaceDoc>(
       lat: { type: Number, required: true, min: -90, max: 90 },
       lng: { type: Number, required: true, min: -180, max: 180 },
     },
+    location: {
+      type: { type: String, enum: ["Point"], default: "Point" },
+      coordinates: { type: [Number], default: [0, 0] },
+    },
     category: {
       type: String,
       enum: [
@@ -55,6 +64,7 @@ const PlaceSchema = new Schema<IPlaceDoc>(
         url: { type: String, required: true },
         caption: { type: String, default: "" },
         isPrimary: { type: Boolean, default: false },
+        blurDataUrl: { type: String },
       },
     ],
     coverImage: { type: String, required: true },
@@ -73,6 +83,10 @@ const PlaceSchema = new Schema<IPlaceDoc>(
     bestTimeToVisit: { type: String },
     nearbyAttractions: [String],
     amenities: [String],
+    activities: [String],
+    travelTips: [String],
+    isFeatured: { type: Boolean, default: false, index: true },
+    viewCount: { type: Number, default: 0 },
     isActive: { type: Boolean, default: true, index: true },
     createdBy: { type: String, required: true },
   },
@@ -80,6 +94,21 @@ const PlaceSchema = new Schema<IPlaceDoc>(
 );
 
 PlaceSchema.index({ state: 1, district: 1 });
-PlaceSchema.index({ name: "text", description: "text", tags: "text" });
+PlaceSchema.index({ name: "text", description: "text", tags: "text", shortDescription: "text" });
+PlaceSchema.index({ location: "2dsphere" });
+PlaceSchema.index({ isFeatured: 1, rating: -1 });
+PlaceSchema.index({ viewCount: -1 });
 
-export const Place = models.Place ?? model<IPlaceDoc>("Place", PlaceSchema);
+// Sync coordinates → GeoJSON location before save
+PlaceSchema.pre("save", function (next) {
+  if (this.isModified("coordinates")) {
+    this.location = {
+      type: "Point",
+      coordinates: [this.coordinates.lng, this.coordinates.lat],
+    };
+  }
+  next();
+});
+
+export const Place: mongoose.Model<IPlaceDoc> =
+  (models.Place as mongoose.Model<IPlaceDoc>) ?? model<IPlaceDoc>("Place", PlaceSchema);

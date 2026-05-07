@@ -27,12 +27,12 @@ export function PlaceCard({ place, className }: PlaceCardProps) {
     <Link
       href={`/places/${place._id}`}
       className={cn(
-        "card group hover:shadow-md transition-shadow duration-300 flex flex-col",
+        "border border-gray-200 rounded-lg group hover:border-primary-300 transition-colors duration-200 flex flex-col overflow-hidden bg-white",
         className
       )}
     >
       {/* Image */}
-      <div className="relative h-52 overflow-hidden">
+      <div className="relative h-52 overflow-hidden rounded-t-lg">
         <Image
           src={place.coverImage}
           alt={place.name}
@@ -83,7 +83,7 @@ export function PlaceCard({ place, className }: PlaceCardProps) {
             {place.tags.slice(0, 3).map((tag) => (
               <span
                 key={tag}
-                className="text-xs bg-gray-100 text-gray-600 rounded-full px-2 py-0.5"
+                className="text-xs bg-gray-100 text-gray-600 rounded px-2 py-0.5"
               >
                 {tag}
               </span>
