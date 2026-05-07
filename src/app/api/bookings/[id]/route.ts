@@ -1,7 +1,7 @@
 import { type NextRequest } from "next/server";
 import { connectDB } from "@/lib/mongodb/client";
 import { Booking } from "@/lib/mongodb/models/Booking";
-import { requireAuth, requireRole } from "@/lib/auth/verify-token";
+import { requireAuth } from "@/lib/auth/verify-token";
 import { ok, err, handleApiError, sanitiseMongoId } from "@/lib/utils";
 
 interface Context {

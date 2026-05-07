@@ -5,7 +5,8 @@ import { useAuth } from "@/hooks/useAuth";
 import { useRouter } from "next/navigation";
 import { PageLoading, Loading } from "@/components/ui/Loading";
 import { Badge } from "@/components/ui/Badge";
-import { CalendarDays, Users, MapPin } from "lucide-react";
+import Link from "next/link";
+import { CalendarDays, Users } from "lucide-react";
 import { formatDate, formatCurrency } from "@/lib/utils";
 import type { IBooking, BookingStatus } from "@/types";
 
@@ -60,9 +61,9 @@ export default function BookingsPage() {
           <p className="text-gray-500 mb-6">
             Explore places and make your first booking!
           </p>
-          <a href="/places" className="btn-primary inline-flex px-6 py-3 rounded-xl text-sm">
+          <Link href="/places" className="btn-primary inline-flex px-6 py-3 rounded-xl text-sm">
             Explore Places
-          </a>
+          </Link>
         </div>
       ) : (
         <div className="space-y-4">

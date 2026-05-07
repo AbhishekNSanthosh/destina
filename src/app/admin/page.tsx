@@ -8,7 +8,7 @@ import Link from "next/link";
 import {
   Users, MapPin, CalendarCheck, Shield, BarChart3,
   Star, Building2, MessageSquare, TrendingUp, AlertTriangle,
-  CheckCircle2, Clock, ArrowUpRight, IndianRupee, Globe,
+  ArrowUpRight, IndianRupee, Globe,
   RefreshCw, ChevronRight,
 } from "lucide-react";
 import type { AdminAnalytics } from "@/types";

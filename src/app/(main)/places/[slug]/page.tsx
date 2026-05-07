@@ -5,13 +5,12 @@ import type { Metadata } from "next";
 import {
   MapPin, Star, Clock, Ticket, Calendar, CheckCircle2,
   ArrowLeft, Share2, Heart, Navigation, Sun, Lightbulb,
-  Activity, Quote, ThumbsUp,
+  Activity, Quote,
 } from "lucide-react";
 import { ImageGallery } from "@/components/places/ImageGallery";
 import { BookingForm } from "@/components/booking/BookingForm";
 import { ReviewCard } from "@/components/reviews/ReviewCard";
 import { NearbyPlaces } from "@/components/places/NearbyPlaces";
-import { Badge } from "@/components/ui/Badge";
 import { buildPlaceMetadata, buildPlaceJsonLd } from "@/lib/seo/metadata";
 import type { IPlace, IReview } from "@/types";
 
@@ -68,20 +67,6 @@ const CATEGORY_COLORS: Record<string, string> = {
   cultural: "bg-fuchsia-100 text-fuchsia-700",
 };
 
-function RatingBar({ rating, label }: { rating: number; label: string }) {
-  return (
-    <div className="flex items-center gap-2 text-sm">
-      <span className="w-20 text-gray-600 shrink-0">{label}</span>
-      <div className="flex-1 h-2 bg-gray-100 rounded-full overflow-hidden">
-        <div
-          className="h-full bg-amber-400 rounded-full"
-          style={{ width: `${(rating / 5) * 100}%` }}
-        />
-      </div>
-      <span className="w-8 text-gray-700 font-medium text-right">{rating.toFixed(1)}</span>
-    </div>
-  );
-}
 
 export default async function PlaceDetailPage({ params }: PageProps) {
   const { slug } = await params;

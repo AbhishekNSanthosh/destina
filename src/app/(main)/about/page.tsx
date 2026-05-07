@@ -1,4 +1,4 @@
-import { MapPin, Shield, CalendarCheck, Building2, FileText, Hash } from "lucide-react";
+import { MapPin, Shield, CalendarCheck, Building2, FileText } from "lucide-react";
 
 const LEGAL_DETAILS = [
   { label: "LLP Name", value: "BEOND INNOVATIONS LLP" },

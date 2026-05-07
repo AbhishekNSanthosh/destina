@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone, Clock, Building2 } from "lucide-react";
+import { Mail, MapPin, Clock, Building2 } from "lucide-react";
 
 export default function ContactPage() {
   return (

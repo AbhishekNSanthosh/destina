@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/Button";
-import { Chrome, Github } from "lucide-react";
+import { Github } from "lucide-react";
 
 export function SocialAuthButtons() {
   const { signInGoogle, signInGithub, loginAsGuest } = useAuth();

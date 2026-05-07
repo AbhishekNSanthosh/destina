@@ -7,7 +7,7 @@ import { PageLoading } from "@/components/ui/Loading";
 import toast from "react-hot-toast";
 import {
   Plus, Map, Calendar, Trash2, Globe, Lock,
-  Loader2, MapPin, ArrowRight,
+  Loader2, MapPin,
 } from "lucide-react";
 import { format, differenceInDays, addDays } from "date-fns";
 import { formatDate } from "@/lib/utils";

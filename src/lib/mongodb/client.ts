@@ -12,8 +12,7 @@ interface MongooseCache {
 }
 
 declare global {
-  // eslint-disable-next-line no-var
-  var __mongoose: MongooseCache | undefined;
+  var __mongoose: MongooseCache | undefined; // eslint-disable-line no-var
 }
 
 const cached: MongooseCache = global.__mongoose ?? { conn: null, promise: null };
